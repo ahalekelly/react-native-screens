@@ -2,6 +2,7 @@
 #import "RNSContainer.h"
 #import "RNSContainerItemSupport.h"
 #import "RNSLog.h"
+#import "RNSSearchBar.h"
 #import "RNSStackScreenHeaderCoordinator.h"
 
 @implementation RNSStackScreenController {
@@ -84,7 +85,7 @@
   // Search is dismissed when the screen loses focus; returning does not focus it again.
   UISearchController *searchController = self.navigationItem.searchController;
   if (searchController.isActive) {
-    searchController.active = NO;
+    [RNSSearchBar deactivateSearchController:searchController];
   }
 #endif // !TARGET_OS_TV
   [_delegate viewControllerViewWillDisappear:self];

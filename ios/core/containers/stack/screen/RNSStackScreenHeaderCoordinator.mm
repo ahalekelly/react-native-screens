@@ -2,6 +2,7 @@
 #import "RNSAssert.h"
 #import "RNSDefines.h"
 #import "RNSLog.h"
+#import "RNSSearchBar.h"
 #import "RNSStackHeaderContentFactory.h"
 #import "RNSStackHeaderItemDataProviding.h"
 #import "RNSStackHeaderItemSpacerDataProviding.h"
@@ -657,7 +658,7 @@ static UIBarButtonItemAxisBehavior RNSBarButtonItemAxisBehaviorFromAxisBehavior(
   UISearchController *searchController = _configDataProvider.searchController;
   if (navItem.searchController != searchController) {
     // Dismiss the old presentation before releasing or replacing its controller.
-    navItem.searchController.active = NO;
+    [RNSSearchBar deactivateSearchController:navItem.searchController];
     navItem.searchController = searchController;
   }
 
